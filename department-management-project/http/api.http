@@ -1,0 +1,98 @@
+### Case 1: Gửi JSON hợp lệ (Thành công 201)
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "name": "Phòng Công nghệ thông tin",
+  "description": "Chịu trách nhiệm vận hành hệ thống phần mềm HRM"
+}
+
+### Case 2: Gửi thiếu tên hoặc tên quá ngắn (Lỗi Validation)
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "name": "IT",
+  "description": "Tên quá ngắn dưới 5 ký tự"
+}
+
+
+### Case 1: Gửi đúng chuẩn dữ liệu (Trả về cấu trúc SUCCESS)
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "name": "Phòng Hành chính Nhân sự",
+  "description": "Quản lý tuyển dụng và nhân sự toàn công ty"
+}
+
+### Case 2: Gửi dữ liệu sai (Kích hoạt bộ Global Exception Handler trả về cấu trúc FAIL)
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "name": "HR",
+  "description": "Chuỗi 'HR' bị lỗi vì ngắn hơn 5 ký tự"
+}
+
+
+### Case 1: Gửi số điện thoại sai định dạng "12345" và lương thấp hơn mức tối thiểu (Test Validation)
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Văn A",
+  "email": "nguyenvana@gmail.com",
+  "phone": "12345",
+  "salary": 4500000,
+  "departmentId": 1
+}
+
+### Case 2: Gửi dữ liệu hợp lệ (Lưu ý: Thay departmentId bằng 1 ID phòng ban thật đang có trong DB của bạn)
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Trần Thị B",
+  "email": "tranthib@gmail.com",
+  "phone": "0987654321",
+  "salary": 8500000,
+  "departmentId": 1
+}
+
+
+### Case 1: Gửi ID phòng ban không tồn tại (999) -> Kì vọng lỗi 404
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Văn Nghiệp Vụ",
+  "email": "nguyenvannghiepvu@gmail.com",
+  "phone": "0912345678",
+  "salary": 7000000,
+  "departmentId": 999
+}
+
+### Case 2: Thêm mới nhân viên thành công lần đầu (Để lấy dữ liệu test trùng)
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Trần Nhân Viên",
+  "email": "trannhanvien@gmail.com",
+  "phone": "0966778899",
+  "salary": 9000000,
+  "departmentId": 1
+}
+
+### Case 3: Gửi lại chính xác Email vừa tạo ở Case 2 -> Kì vọng lỗi 409 trùng lặp
+POST http://localhost:8080/api/v1/employees
+Content-Type: application/json
+
+{
+  "fullName": "Lê Văn Trùng",
+  "email": "trannhanvien@gmail.com",
+  "phone": "0955443322",
+  "salary": 8000000,
+  "departmentId": 1
+}
